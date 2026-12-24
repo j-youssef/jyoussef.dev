@@ -1,0 +1,53 @@
+:root{color-scheme:light;--pear:#d3de4b;--ink:#14231a;--leaf:#1d4a32;--red:#ff5a36;--paper:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--pear);color:var(--ink);font:17px/1.55 "Familjen Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(48px,7vw,96px) max(5vw,20px)}
+.band>*{max-width:1240px;margin-inline:auto}
+h1,h2{font-weight:700;letter-spacing:-.025em;line-height:1.05;margin:0 0 20px;text-wrap:balance}
+h1{font-size:clamp(34px,4.6vw,56px)}h2{font-size:clamp(34px,4.4vw,52px)}
+h3{font-size:19px;margin:28px 0 8px}
+p{margin:0 0 16px;max-width:62ch}
+.lead{font-size:clamp(20px,2vw,25px);line-height:1.35}
+a{color:inherit;text-underline-offset:.2em}
+a:focus-visible,input:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.go{display:inline-block;margin-top:8px;padding:11px 20px;border-radius:6px;background:var(--ink);color:#fff;font-weight:700;text-decoration:none}
+.go:hover{background:var(--leaf)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,5vw,80px);align-items:center}
+.hero{padding-block:14px 24px}
+nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px!important}
+nav a{display:inline-block;padding:10px 0;text-decoration:none}nav span a{margin-left:22px}nav a:hover{text-decoration:underline}
+.me{font-weight:700}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--ink);cursor:pointer}
+.pear{background:var(--leaf);color:#fff}.pear .go{background:var(--pear);color:var(--ink)}.pear .go:hover{background:#fff}
+.award{display:inline-block;background:var(--red);color:var(--ink);font-weight:700;padding:5px 12px;border-radius:4px}
+.tech{font-size:15px;opacity:.85}
+.trade{background:var(--paper)}.trade .two{align-items:start;margin-top:36px}.trade h3:first-child{margin-top:0}
+dl{margin:0}dt{margin:20px 0 6px}
+dd{margin:0 0 10px}dd i{display:block;height:34px;background:var(--red)}dd.b i{background:#b9c1b4}
+dd b{font-size:28px;margin-right:4px}
+.note{font-size:15px;margin-top:20px}
+ol{padding-left:1.3em;margin:0 0 20px}li{margin-bottom:10px}
+.about ul{list-style:none;margin:0;padding:0}.about li b{display:block;font-size:20px}.about li{margin-bottom:20px}
+footer{background:var(--ink);color:#fff}footer p{display:flex;flex-wrap:wrap;gap:8px 32px;font-size:21px}footer a{padding:8px 0}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.bio img{display:block;width:200px;height:200px;border-radius:50%;background:var(--paper);margin-bottom:24px}
+.stage{position:relative;height:clamp(560px,calc(100svh - 170px),860px)}
+#evo{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+.say{position:absolute;right:0;bottom:44px;width:min(62%,740px);pointer-events:none}
+.say p{margin:0;font-size:19px}
+#tip{position:absolute;margin:0;padding:8px 12px;border-radius:6px;background:var(--ink);color:#fff;font-size:15px;line-height:1.35;white-space:pre-line;pointer-events:none}
+.scrub{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;font-weight:700}
+.scrub input{flex:1 1 200px;width:auto}output{display:inline-block;min-width:3ch;text-align:right}
+button{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border:2px solid currentColor;border-radius:6px;background:none;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.scrub button{background:var(--ink);color:#fff;border-color:var(--ink)}.scrub button:hover{background:#2f3cff;border-color:#2f3cff}
+.demo{text-align:center}.demo svg{display:block;width:100%;max-height:min(520px,60vh)}[hidden]{display:none}
+.pick{display:flex;justify-content:center;gap:10px;margin:18px 0}
+.pick button[aria-pressed=false]:hover{background:#ffffff22}.pick [aria-pressed=true]{background:var(--pear);color:var(--ink);border-color:var(--pear)}
+.demo p{margin-inline:auto}#found{font-size:20px;min-height:62px}#found b{display:block;font-size:26px}
+.scanning #beam{animation:beam .9s ease-in-out}
+@keyframes beam{0%,100%{transform:none}25%{transform:translateY(-74px)}75%{transform:translateY(74px)}}
+@media(max-width:820px){.stage{height:auto;display:flex;flex-direction:column-reverse}#evo{position:static;height:300px}.say{position:static;width:auto;padding:16px 0 20px}.scrub input{flex-basis:100%;order:3}}
+@media(prefers-reduced-motion:reduce){.scanning #beam{animation:none}}

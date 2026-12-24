@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jack Youssef</title>
+<meta name="claude:search" content="Personal portfolio site for Jack Youssef, a data engineer in Dallas. Shows two projects, a hackathon food app and an AI trading capstone, on pear green, with an animated chart of evolving neural networks and a small grocery scanning demo. A developer portfolio or personal website.">
+<meta name="description" content="Jack Youssef, data engineer in Dallas. Projects: PEAR, a HackUTA 2023 food app, and neural networks that evolve to trade.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="band hero">
+  <nav aria-label="Main">
+    <a class="me" href="#top">Jack Youssef</a>
+    <span><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></span>
+  </nav>
+  <div class="stage" id="top">
+    <canvas id="evo" role="img" aria-label="Scatter chart of trading models by profit and drawdown. Later generations reach much higher training profit at about 40 percent drawdown."></canvas>
+    <p id="tip" hidden></p>
+    <div class="say">
+      <h1>I build data systems, and the tools people use to get answers from them.</h1>
+      <p>I'm Jack, a data engineer in Dallas. On the chart, neural networks from my capstone are learning to trade. Each dot is one model.</p>
+    </div>
+  </div>
+  <div class="scrub">
+    <button id="play" type="button">Replay</button>
+    <label for="gen">Generation <output id="now" for="gen">600</output> of 600</label>
+    <input id="gen" type="range" min="1" max="600" value="600">
+    <a href="#trading">How it works</a>
+  </div>
+</header>
+
+<main id="projects">
+  <!-- PROJECT: copy one <article> to add another. See README.md -->
+  <article class="band pear" id="pear">
+    <div class="two">
+      <div>
+        <h2>PEAR</h2>
+        <p class="lead">Scan your groceries, see what's about to expire, and get a recipe that uses it up.</p>
+        <p class="award">3rd place, HackUTA 2023</p>
+        <p>PEAR stands for Product Expiration and Recipes. Four of us built it over a hackathon to cut food waste and grocery bills. It also shows nutrition details and allergen warnings for each product.</p>
+        <h3>My part</h3>
+        <p>I turned barcodes into products: Python and Open Food Facts for the product name, macros, calories, allergens and nutrition score. I also built the product database and the JavaScript calls linking the API to the interface.</p>
+        <p class="tech">Python, Flask, React, TypeScript, Tailwind, OpenCV, pyzbar, OpenAI API, Open Food Facts</p>
+        <p><a class="go" href="https://devpost.com/software/pear-8ug17o">PEAR on Devpost</a></p>
+      </div>
+      <div class="demo">
+        <svg id="scan" viewBox="0 0 520 540" role="img" aria-label="Grocery item with a barcode in a camera viewfinder">
+        <defs>
+          <linearGradient id="sk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6ec6a"/><stop offset="1" stop-color="#a9bf2c"/></linearGradient>
+          <clipPath id="pc"><path id="pr" d="M262 92c44 0 66 34 72 82 7 58 92 92 92 194 0 96-74 154-166 154S94 464 94 368c0-102 88-136 96-194 6-48 28-82 72-82z"/></clipPath>
+        </defs>
+          <ellipse cx="262" cy="512" rx="190" ry="18" fill="#0e2a1c"/>
+          <g data-item="0" transform="translate(0 -14)">        <g clip-path="url(#pc)"><rect width="520" height="560" fill="url(#sk)"/>
+          <path d="M330 80c10 70 60 130 40 260-14 92-90 150-210 190h300V80z" fill="#86a01d" opacity=".55"/>
+          <path d="M214 130c-14 60-86 110-88 220" fill="none" stroke="#f8fac0" stroke-width="16" stroke-linecap="round"/></g>
+        <path d="M262 100c-4-34 4-58 26-78" fill="none" stroke="#5b3a1e" stroke-width="13" stroke-linecap="round"/>
+        <path d="M276 60c36-44 92-46 126-26-26 38-82 52-126 26z" fill="#5fa03a"/><path d="M276 60c40-6 84-14 126-26-26 38-82 52-126 26z" fill="#3f7d2a"/>
+</g>
+          <g data-item="1" hidden>
+            <path d="M92 250c-30-70 20-130 90-124 40-40 130-40 168 0 72-8 122 54 88 124v230a26 26 0 0 1-26 26H118a26 26 0 0 1-26-26z" fill="#b8692b"/>
+            <path d="M114 252c-26-58 16-104 78-98 38-36 108-36 144 0 60-6 104 42 78 98v212a20 20 0 0 1-20 20H134a20 20 0 0 1-20-20z" fill="#f6d9a0"/>
+            <path d="M414 252v212a20 20 0 0 1-20 20H250c90-40 130-120 122-320 38 10 58 48 42 88z" fill="#e6b96c" opacity=".7"/>
+          </g>
+          <g data-item="2" hidden>
+            <path d="M150 180 206 78h118l52 102v326H150z" fill="#eef4ff"/><path d="M324 78l52 102v326h-66V180z" fill="#b9c9f5"/>
+            <path d="M200 44h130v36H200z" fill="#3a49ff"/><path d="M150 180h160v84H150z" fill="#3a49ff"/><path d="M310 180h66v84h-66z" fill="#2531c4"/>
+            <text x="230" y="238" text-anchor="middle" font-size="46" font-weight="700" fill="#fff">Milk</text>
+          </g>
+          <g transform="rotate(-6 258 370)"><rect x="168" y="312" width="180" height="116" rx="10" fill="#fff"/><g id="bars" fill="#14231a"></g></g>
+          <path d="M112 330v-44h44M364 286h44v44M408 414v44h-44M156 458h-44v-44" fill="none" stroke="#ff5a36" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+          <path id="beam" d="M100 372h320" stroke="#ff5a36" stroke-width="5"/>
+        </svg>
+        <div class="pick" role="group" aria-label="Choose an item to scan"><button type="button" aria-pressed="true">Pear</button><button type="button" aria-pressed="false">Bread</button><button type="button" aria-pressed="false">Milk</button></div>
+        <p id="found" aria-live="polite"><b>Pear: about 3 days left</b>Make pear and oat crumble</p>
+        <p class="tech">Try it: pick something to scan. This is a small demo with sample dates and recipes.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="band trade" id="trading">
+    <h2>Stock market trading using AI</h2>
+    <p class="lead">Neural networks that evolve, generation by generation, to raise profit while limiting losses.</p>
+    <div class="two">
+      <div>
+        <h3>Best model against the benchmark</h3>
+        <dl>
+          <dt>Profit over two years</dt>
+          <dd><i style="width:100%"></i><b>330%</b> our best model</dd>
+          <dd class="b"><i style="width:39.4%"></i><b>130%</b> benchmark</dd>
+          <dt>Drawdown, the largest fall from a peak</dt>
+          <dd><i style="width:9.4%"></i><b>31%</b> our best model</dd>
+          <dd class="b"><i style="width:9.1%"></i><b>30%</b> benchmark</dd>
+        </dl>
+        <p class="note">Out-of-sample backtest on 2022–2023 prices for TQQQ, a high-volatility ETF. The models trained on 2011–2021 only. This is simulated trading on past data, not live returns. The opening chart is redrawn from the project poster and shows training results, which run far higher than the backtest.</p>
+      </div>
+      <div>
+        <p>This was my computer science capstone at Oregon State, sponsored by an investment company. I led the team of five, was the sponsor's main contact, and presented the finished project. The sponsor went on to implement it.</p>
+        <h3>How it works</h3>
+        <ol>
+          <li><b>Prepare.</b> Collect daily prices and calculate velocity, acceleration and average true range.</li>
+          <li><b>Evolve.</b> The NSGA-II genetic algorithm changes each network's weights, keeping those with the best trade-off of profit and drawdown.</li>
+          <li><b>Validate.</b> Run the survivors on two years they have never seen.</li>
+          <li><b>Signal.</b> Each day, turn the latest prices into buy, sell or hold and pass it to the Alpaca trading API.</li>
+        </ol>
+        <p class="tech">Python, PyTorch, pymoo, NumPy, Pandas, Matplotlib, Alpaca API</p>
+      </div>
+    </div>
+  </article>
+</main>
+
+<section class="band about" id="about">
+  <div class="two">
+    <div class="bio"><img src="headshot.webp" width="240" height="240" alt="Jack Youssef"><h2>About</h2>
+      <p class="lead">I'm Senior Manager, Data &amp; Insights at Charles Schwab, where I work on databases, data pipelines and practical uses of AI.</p></div>
+    <ul>
+      <li><b>B.S., Computer Science</b>Oregon State University, 2024. GPA 4.0</li>
+      <li><b>B.B.A., Finance</b>University of Texas at Arlington, 2021</li>
+    </ul>
+  </div>
+</section>
+
+<footer class="band" id="contact">
+  <h2>Get in touch</h2>
+  <p><a href="mailto:jackyoussef@icloud.com">jackyoussef@icloud.com</a><a href="https://www.linkedin.com/in/jack-youssef/">LinkedIn</a><a href="https://github.com/j-youssef">GitHub</a><a href="https://devpost.com/software/pear-8ug17o">Devpost</a></p>
+</footer>
+<script src="evolution.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
