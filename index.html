@@ -27,7 +27,7 @@
   </div>
   <div class="scrub">
     <button id="play" type="button">Replay</button>
-    <label for="gen">Generation <output id="now" for="gen">600</output> of 600</label>
+    <label for="gen">Generation <span id="now">600</span> of 600</label>
     <input id="gen" type="range" min="1" max="600" value="600">
     <a href="#trading">How it works</a>
   </div>
@@ -40,12 +40,13 @@
       <div>
         <h2>PEAR</h2>
         <p class="lead">Scan your groceries, see what's about to expire, and get a recipe that uses it up.</p>
-        <p class="award">3rd place, HackUTA 2023</p>
+        <p><a class="award" href="https://devpost.com/software/pear-8ug17o">Winner, Main Track, HackUTA 2023</a></p>
         <p>PEAR stands for Product Expiration and Recipes. Four of us built it over a hackathon to cut food waste and grocery bills. It also shows nutrition details and allergen warnings for each product.</p>
+        <p>We wrote all of the code by hand. The only AI is inside the app, where the OpenAI API powers features such as recipe suggestions.</p>
         <h3>My part</h3>
         <p>I turned barcodes into products: Python and Open Food Facts for the product name, macros, calories, allergens and nutrition score. I also built the product database and the JavaScript calls linking the API to the interface.</p>
         <p class="tech">Python, Flask, React, TypeScript, Tailwind, OpenCV, pyzbar, OpenAI API, Open Food Facts</p>
-        <p><a class="go" href="https://devpost.com/software/pear-8ug17o">PEAR on Devpost</a></p>
+        <p><a class="go" href="https://devpost.com/software/pear-8ug17o">See PEAR on Devpost</a></p>
       </div>
       <div class="demo">
         <svg id="scan" viewBox="0 0 520 540" role="img" aria-label="Grocery item with a barcode in a camera viewfinder">
