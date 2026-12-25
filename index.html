@@ -15,8 +15,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="An illustrated workbench: two robots, a server rack, a monitor, a pear, and home-built hardware">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="font.css?v=3">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="font.css?v=4">
+<link rel="stylesheet" href="style.css?v=4">
 <!-- "js" keeps closed sections from flashing while the page loads. If a script fails, everything is shown instead -->
 <script>{const c=document.documentElement.classList;c.add('js');addEventListener('error',e=>e.target.tagName==='IMG'||c.contains('ready')||c.remove('js'),true)}</script>
 </head>
@@ -39,7 +39,7 @@
       <p class="lead">I'm Jack, a data engineer based in Dallas. This is my workbench. Tap anything.</p>
     </div>
     <div class="pin">
-      <div class="frame"><img src="headshot.webp?v=3" width="520" height="520" alt="Jack Youssef"></div>
+      <div class="frame"><img src="headshot.webp?v=4" width="520" height="520" alt="Jack Youssef"></div>
       <div class="notes">
         <a href="https://www.linkedin.com/in/jack-youssef/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="3" fill="#fff"/><path d="M5 10h3v9H5zM11 10h3v9h-3zM14 13.5c0-1.6 3-1.8 3 .6V19h3v-5.500c0-4.2-4.6-4.4-6-2.200z" fill="#2438e8"/><circle cx="6.5" cy="6.5" r="1.8" fill="#2438e8"/></svg>LinkedIn</a>
         <a href="mailto:jackyoussef@icloud.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2z" fill="none" stroke="#17122b" stroke-width="2.5" stroke-linejoin="round"/><path d="M2 6l10 8 10-8" fill="none" stroke="#17122b" stroke-width="2.5" stroke-linejoin="round"/></svg>Email</a>
@@ -246,11 +246,14 @@
 </div>
 
 <section class="band" id="career">
-  <h2>Work and school</h2>
-  <!-- Bars share one time axis: left and width are percentages of 2018 to 2027. data-k ties each bar to its line in the list,
-       which runs from the most recent end date back -->
+  <h2>Career &amp; education</h2>
+  <!-- Bars share one time axis: left and width are percentages of 2018 to 2027. data-k ties each bar to its line in the list.
+       Tutoring overlaps the internships, so the college years of the Career row split into two lanes -->
   <div class="path" id="path"><div class="chart">
-      <b>Career</b><div class="t"><s style="left:0%"></s><s style="left:11.11%"></s><s style="left:22.22%"></s><s style="left:33.33%"></s><s style="left:44.44%"></s><s style="left:55.56%"></s><s style="left:66.67%"></s><s style="left:77.78%"></s><s style="left:88.89%"></s>
+      <b>Career</b><div class="t jobs"><s style="left:0%"></s><s style="left:11.11%"></s><s style="left:22.22%"></s><s style="left:33.33%"></s><s style="left:44.44%"></s><s style="left:55.56%"></s><s style="left:66.67%"></s><s style="left:77.78%"></s><s style="left:88.89%"></s>
+        <button class="up" type="button" data-k="2-0" aria-label="Implementation Associate, Fidelity Investments, 2020" style="left:22.22%;width:5%;background:#86cfa6;color:#17122b"></button>
+        <button class="up" type="button" data-k="2-1" aria-label="Third-Party Risk Management Intern, Charles Schwab, 2020" style="left:27.22%;width:2.44%;background:#2a8a5e;color:#17122b"></button>
+        <button class="lo" type="button" data-k="3-0" aria-label="High School Tutor, Arlington ISD, 2019 to 2021" style="left:17.56%;width:16.67%;background:#0a3528;color:#17122b"></button>
         <button type="button" data-k="0-0" aria-label="1: Senior Specialist, Third-Party Risk Management, 2021 to 2022" style="left:37%;width:13%;background:#a3adff;color:#17122b">1</button>
         <button type="button" data-k="0-1" aria-label="2: Manager, Analytics &amp; Reporting, 2022 to 2024" style="left:50%;width:20.33%;background:#7d8aff;color:#17122b">2</button>
         <button type="button" data-k="0-2" aria-label="3: Manager, Data &amp; Insights, 2024 to 2026" style="left:70.33%;width:21.33%;background:#2438e8;color:#fff">3</button>
@@ -258,25 +261,20 @@
       <b>Education</b><div class="t"><s style="left:0%"></s><s style="left:11.11%"></s><s style="left:22.22%"></s><s style="left:33.33%"></s><s style="left:44.44%"></s><s style="left:55.56%"></s><s style="left:66.67%"></s><s style="left:77.78%"></s><s style="left:88.89%"></s>
         <button type="button" data-k="1-0" aria-label="B.B.A., Finance, UT Arlington, 2018 to 2021" style="left:0%;width:38%;background:#b794dc;color:#17122b"></button>
         <button type="button" data-k="1-1" aria-label="B.S., Computer Science, Oregon State, 2022 to 2024, 4.0 GPA" style="left:44.44%;width:30.56%;background:#7b2d5e;color:#17122b"></button></div>
-      <b>Internships</b><div class="t"><s style="left:0%"></s><s style="left:11.11%"></s><s style="left:22.22%"></s><s style="left:33.33%"></s><s style="left:44.44%"></s><s style="left:55.56%"></s><s style="left:66.67%"></s><s style="left:77.78%"></s><s style="left:88.89%"></s>
-        <button type="button" data-k="2-0" aria-label="Implementation Associate, Fidelity Investments, 2020" style="left:22.22%;width:5%;background:#86cfa6;color:#17122b"></button>
-        <button type="button" data-k="2-1" aria-label="Third-Party Risk Management Intern, Charles Schwab, 2020" style="left:27.22%;width:2.44%;background:#2a8a5e;color:#17122b"></button></div>
-      <b>Tutoring</b><div class="t"><s style="left:0%"></s><s style="left:11.11%"></s><s style="left:22.22%"></s><s style="left:33.33%"></s><s style="left:44.44%"></s><s style="left:55.56%"></s><s style="left:66.67%"></s><s style="left:77.78%"></s><s style="left:88.89%"></s>
-        <button type="button" data-k="3-0" aria-label="High School Tutor, Arlington ISD, 2019 to 2021" style="left:17.56%;width:16.67%;background:#0a3528;color:#17122b"></button></div>
       <span></span><div class="ax" aria-hidden="true"><em style="left:0%"><span>20</span>18</em><em style="left:11.11%"><span>20</span>19</em><em style="left:22.22%"><span>20</span>20</em><em style="left:33.33%"><span>20</span>21</em><em style="left:44.44%"><span>20</span>22</em><em style="left:55.56%"><span>20</span>23</em><em style="left:66.67%"><span>20</span>24</em><em style="left:77.78%"><span>20</span>25</em><em style="left:88.89%"><span>20</span>26</em></div></div>
     <div class="key">
-      <div><h3>Career: Charles Schwab</h3><ul>
+      <div class="job"><h3>Career</h3><div><h4>Charles Schwab</h4><ul>
         <li data-k="0-3"><i style="background:#101c80;color:#fff">4</i><span><b>Senior Manager, Data &amp; Insights</b>2026 to now</span></li>
         <li data-k="0-2"><i style="background:#2438e8;color:#fff">3</i><span><b>Manager, Data &amp; Insights</b>2024 to 2026</span></li>
         <li data-k="0-1"><i style="background:#7d8aff;color:#17122b">2</i><span><b>Manager, Analytics &amp; Reporting</b>2022 to 2024</span></li>
         <li data-k="0-0"><i style="background:#a3adff;color:#17122b">1</i><span><b>Senior Specialist, Third-Party Risk Management</b>2021 to 2022</span></li></ul></div>
-      <div><h3>Education</h3><ul>
-        <li data-k="1-1"><i style="background:#7b2d5e;color:#17122b"></i><span><b>B.S., Computer Science</b>Oregon State, 2022 to 2024, 4.0 GPA</span></li>
-        <li data-k="1-0"><i style="background:#b794dc;color:#17122b"></i><span><b>B.B.A., Finance</b>UT Arlington, 2018 to 2021</span></li></ul></div>
-      <div><h3>During college</h3><ul>
+      <div><h4>During college</h4><ul>
         <li data-k="3-0"><i style="background:#0a3528;color:#17122b"></i><span><b>High School Tutor</b>Arlington ISD, 2019 to 2021</span></li>
         <li data-k="2-1"><i style="background:#2a8a5e;color:#17122b"></i><span><b>Third-Party Risk Management Intern</b>Charles Schwab, 2020</span></li>
-        <li data-k="2-0"><i style="background:#86cfa6;color:#17122b"></i><span><b>Implementation Associate</b>Fidelity Investments, 2020</span></li></ul></div></div></div>
+        <li data-k="2-0"><i style="background:#86cfa6;color:#17122b"></i><span><b>Implementation Associate</b>Fidelity Investments, 2020</span></li></ul></div></div>
+      <div><h3>Education</h3><ul>
+        <li data-k="1-1"><i style="background:#7b2d5e;color:#17122b"></i><span><b>B.S., Computer Science</b>Oregon State, 2022 to 2024, 4.0 GPA</span></li>
+        <li data-k="1-0"><i style="background:#b794dc;color:#17122b"></i><span><b>B.B.A., Finance</b>UT Arlington, 2018 to 2021</span></li></ul></div></div></div>
 </section>
 
 </main>
@@ -285,7 +283,7 @@
   <div><h2>Want to build something?</h2>
   <p><a href="mailto:jackyoussef@icloud.com">jackyoussef@icloud.com</a><a href="https://www.linkedin.com/in/jack-youssef/">LinkedIn</a></p></div>
 </footer>
-<script src="evolution.js?v=3"></script>
-<script src="site.js?v=3"></script>
+<script src="evolution.js?v=4"></script>
+<script src="site.js?v=4"></script>
 </body>
 </html>
