@@ -3,64 +3,210 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Jack Youssef</title>
-<meta name="claude:search" content="Personal portfolio site for Jack Youssef, a data engineer in Dallas. Shows two projects, a hackathon food app and an AI trading capstone, on pear green, with an animated chart of evolving neural networks and a small grocery scanning demo. A developer portfolio or personal website.">
-<meta name="description" content="Jack Youssef, data engineer in Dallas. Projects: PEAR, a HackUTA 2023 food app, and neural networks that evolve to trade.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;700&display=swap">
+<title>Jack Youssef | Data platforms and AI tools</title>
+<meta name="description" content="Jack Youssef builds data platforms, AI tools, and gadgets. Data engineer based in Dallas.">
+<link rel="canonical" href="https://jyoussef.dev/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jyoussef.dev/">
+<meta property="og:title" content="Jack Youssef | Data platforms and AI tools">
+<meta property="og:description" content="Data engineer based in Dallas. I build data platforms, AI tools, and gadgets.">
+<meta property="og:image" content="https://jyoussef.dev/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An illustrated workbench: two robots, a server rack, a monitor, a pear, and home-built hardware">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="font.css">
 <link rel="stylesheet" href="style.css">
+<!-- "js" keeps closed sections from flashing while the page loads. If a script fails, everything is shown instead -->
+<script>{const c=document.documentElement.classList;c.add('js');addEventListener('error',e=>e.target.tagName==='IMG'||c.contains('ready')||c.remove('js'),true)}</script>
 </head>
 <body>
-<header class="band hero">
-  <nav aria-label="Main">
-    <a class="me" href="#top">Jack Youssef</a>
-    <span><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></span>
-  </nav>
-  <div class="stage" id="top">
-    <canvas id="evo" role="img" aria-label="Scatter chart of trading models by profit and drawdown. Later generations reach much higher training profit at about 40 percent drawdown."></canvas>
-    <p id="tip" hidden></p>
-    <div class="say">
-      <h1>I build data systems, and the tools people use to get answers from them.</h1>
-      <p>I'm Jack, a data engineer in Dallas. On the chart, neural networks from my capstone are learning to trade. Each dot is one model.</p>
-    </div>
-  </div>
-  <div class="scrub">
-    <button id="play" type="button">Replay</button>
-    <label for="gen">Generation <span id="now">600</span> of 600</label>
-    <input id="gen" type="range" min="1" max="600" value="600">
-    <a href="#trading">How it works</a>
-  </div>
-</header>
-
-<main id="projects">
-  <!-- PROJECT: copy one <article> to add another. See README.md -->
-  <article class="band pear" id="pear">
-    <div class="two">
-      <div>
-        <h2>PEAR</h2>
-        <p class="lead">Scan your groceries, see what's about to expire, and get a recipe that uses it up.</p>
-        <p><a class="award" href="https://devpost.com/software/pear-8ug17o">Winner, Main Track, HackUTA 2023</a></p>
-        <p>PEAR stands for Product Expiration and Recipes. Four of us built it over a hackathon to cut food waste and grocery bills. It also shows nutrition details and allergen warnings for each product.</p>
-        <p>We wrote all of the code by hand. The only AI is inside the app, where the OpenAI API powers features such as recipe suggestions.</p>
-        <h3>My part</h3>
-        <p>I turned barcodes into products: Python and Open Food Facts for the product name, macros, calories, allergens and nutrition score. I also built the product database and the JavaScript calls linking the API to the interface.</p>
-        <p class="tech">Python, Flask, React, TypeScript, Tailwind, OpenCV, pyzbar, OpenAI API, Open Food Facts</p>
-        <p><a class="go" href="https://devpost.com/software/pear-8ug17o">See PEAR on Devpost</a></p>
-      </div>
-      <div class="demo">
-        <svg id="scan" viewBox="0 0 520 540" role="img" aria-label="Grocery item with a barcode in a camera viewfinder">
-        <defs>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
           <linearGradient id="sk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6ec6a"/><stop offset="1" stop-color="#a9bf2c"/></linearGradient>
           <clipPath id="pc"><path id="pr" d="M262 92c44 0 66 34 72 82 7 58 92 92 92 194 0 96-74 154-166 154S94 464 94 368c0-102 88-136 96-194 6-48 28-82 72-82z"/></clipPath>
-        </defs>
-          <ellipse cx="262" cy="512" rx="190" ry="18" fill="#0e2a1c"/>
-          <g data-item="0" transform="translate(0 -14)">        <g clip-path="url(#pc)"><rect width="520" height="560" fill="url(#sk)"/>
+        <g id="pearart" transform="translate(0 -14)">        <g clip-path="url(#pc)"><rect width="520" height="560" fill="url(#sk)"/>
           <path d="M330 80c10 70 60 130 40 260-14 92-90 150-210 190h300V80z" fill="#86a01d" opacity=".55"/>
           <path d="M214 130c-14 60-86 110-88 220" fill="none" stroke="#f8fac0" stroke-width="16" stroke-linecap="round"/></g>
         <path d="M262 100c-4-34 4-58 26-78" fill="none" stroke="#5b3a1e" stroke-width="13" stroke-linecap="round"/>
         <path d="M276 60c36-44 92-46 126-26-26 38-82 52-126 26z" fill="#5fa03a"/><path d="M276 60c40-6 84-14 126-26-26 38-82 52-126 26z" fill="#3f7d2a"/>
-</g>
+</g><symbol id="checker" viewBox="0 0 80 72"><path d="M40 14V6" stroke="#17122b" stroke-width="5"/><rect x="4" y="12" width="72" height="54" rx="13" fill="var(--c,#ff5436)"/><path d="M62 12a14 14 0 0 1 14 14v26a14 14 0 0 1-14 14H52c12-16 14-38 10-54z" fill="#17122b" opacity=".22"/><circle cx="26" cy="36" r="9" fill="#fff"/><circle cx="54" cy="36" r="9" fill="#fff"/><circle cx="28" cy="37" r="4" fill="#17122b"/><circle cx="56" cy="37" r="4" fill="#17122b"/><path d="M14 22l20 7M66 22l-20 7" stroke="#17122b" stroke-width="5" stroke-linecap="round"/><path d="M28 56l8-5 8 5 8-5" fill="none" stroke="#17122b" stroke-width="4"/></symbol></defs></svg>
+<main>
+<div class="band wall" id="top">
+  <nav class="top" aria-label="Main"><a href="#top">Jack Youssef</a><span><a href="#career">Career</a><a href="#contact">Contact</a></span></nav>
+  <div class="intro">
+    <div>
+      <h1>I build data platforms, AI tools, and gadgets. Then I try to break them.</h1>
+      <p class="lead">I'm Jack, a data engineer based in Dallas. This is my workbench. Tap anything.</p>
+    </div>
+    <div class="pin">
+      <div class="frame"><img src="headshot.webp" width="520" height="520" alt="Jack Youssef"></div>
+      <div class="notes">
+        <a href="https://www.linkedin.com/in/jack-youssef/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="3" fill="#fff"/><path d="M5 10h3v9H5zM11 10h3v9h-3zM14 13.5c0-1.6 3-1.8 3 .6V19h3v-5.500c0-4.2-4.6-4.4-6-2.200z" fill="#2438e8"/><circle cx="6.5" cy="6.5" r="1.8" fill="#2438e8"/></svg>LinkedIn</a>
+        <a href="mailto:jackyoussef@icloud.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2z" fill="none" stroke="#17122b" stroke-width="2.5" stroke-linejoin="round"/><path d="M2 6l10 8 10-8" fill="none" stroke="#17122b" stroke-width="2.5" stroke-linejoin="round"/></svg>Email</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- BENCH: each object opens the drawer section whose id matches its link -->
+  <div class="bench"><ul class="tiles">
+    <li><a class="tile" href="#ai">
+      <svg viewBox="0 0 330 250" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+        <g class="lift"><path d="M104 146l42-20" stroke="#17122b" stroke-width="11" stroke-linecap="round"/><rect x="134" y="86" width="44" height="40" rx="5" fill="#fff" stroke="#17122b" stroke-width="5"/></g>
+        <path d="M66 44V22" stroke="#17122b" stroke-width="6"/><circle cx="66" cy="18" r="9" fill="#ff5436"/>
+        <rect x="24" y="42" width="84" height="64" rx="16" fill="#2438e8"/><path d="M92 42a16 16 0 0 1 16 16v32a16 16 0 0 1-16 16H80c14-18 16-44 12-64z" fill="#1525a8"/>
+        <circle cx="50" cy="72" r="11" fill="#fff"/><circle cx="82" cy="72" r="11" fill="#fff"/><circle cx="54" cy="73" r="5" fill="#17122b"/><circle cx="86" cy="73" r="5" fill="#17122b"/><path d="M54 92h24" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+        <rect x="30" y="112" width="72" height="84" rx="12" fill="#2438e8"/><path d="M84 112h6a12 12 0 0 1 12 12v60a12 12 0 0 1-12 12H76c10-26 12-58 8-84z" fill="#1525a8"/><path d="M42 196h18v54H36zM72 196h18l6 54H72z" fill="#17122b"/>
+        <g stroke="#17122b" stroke-width="5"><rect x="134" y="206" width="44" height="42" rx="4" fill="#ff5436"/><rect x="134" y="164" width="44" height="42" rx="4" fill="#ffc629"/></g>
+        <path d="M145 227l8 8 14-16M145 185l8 8 14-16" fill="none" stroke="#17122b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <g class="hit"><path d="M242 152l-34-26" stroke="#17122b" stroke-width="11" stroke-linecap="round"/><path d="M212 134l22-58" stroke="#8b4a1c" stroke-width="10" stroke-linecap="round"/><rect x="204" y="52" width="58" height="30" rx="5" fill="#17122b" transform="rotate(20 233 67)"/></g>
+        <path d="M280 48l-14-22M280 48l16-22" stroke="#17122b" stroke-width="6" stroke-linecap="round"/>
+        <rect x="238" y="46" width="84" height="62" rx="10" fill="#ff5436"/><path d="M306 46h6a10 10 0 0 1 10 10v42a10 10 0 0 1-10 10h-16c12-18 14-42 10-62z" fill="#c93317"/>
+        <circle cx="262" cy="78" r="11" fill="#fff"/><circle cx="294" cy="78" r="11" fill="#fff"/><circle cx="257" cy="79" r="5" fill="#17122b"/><circle cx="289" cy="79" r="5" fill="#17122b"/><path d="M248 62l22 8M308 62l-22 8" stroke="#17122b" stroke-width="6" stroke-linecap="round"/><path d="M264 98l8-5 8 5 8-5" fill="none" stroke="#fff" stroke-width="4"/>
+        <rect x="244" y="114" width="72" height="82" rx="10" fill="#ff5436"/><path d="M298 114h8a10 10 0 0 1 10 10v62a10 10 0 0 1-10 10h-16c10-26 12-56 8-82z" fill="#c93317"/><path d="M256 196h18v54h-24zM286 196h18l6 54h-24z" fill="#17122b"/>
+      </svg><span class="tag"><b>How I use AI</b>One builds, many check</span></a></li>
+    <li class="right"><a class="tile" href="#data">
+      <svg viewBox="0 0 200 250" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+        <path d="M160 12h18v238h-18z" fill="#d99a00"/><rect x="24" y="6" width="138" height="244" rx="8" fill="#17122b"/>
+        <g fill="#3a3357"><rect x="36" y="20" width="114" height="44" rx="4"/><rect x="36" y="72" width="114" height="44" rx="4"/><rect x="36" y="124" width="114" height="44" rx="4"/><rect x="36" y="176" width="114" height="44" rx="4"/></g>
+        <g stroke="#17122b" stroke-width="5"><path d="M92 34h46M92 48h46M92 86h46M92 100h46M92 138h46M92 152h46M92 190h46M92 204h46"/></g>
+        <g><circle class="led" cx="50" cy="42" r="6" fill="#7ee36a"/><circle class="led" cx="70" cy="42" r="6" fill="#ffc629"/><circle class="led" cx="50" cy="94" r="6" fill="#7ee36a"/><circle class="led" cx="70" cy="94" r="6" fill="#7ee36a"/><circle class="led" cx="50" cy="146" r="6" fill="#ff5436"/><circle class="led" cx="70" cy="146" r="6" fill="#7ee36a"/><circle class="led" cx="50" cy="198" r="6" fill="#7ee36a"/><circle class="led" cx="70" cy="198" r="6" fill="#ffc629"/></g>
+        <path d="M36 232h22M128 232h22" stroke="#fff" stroke-width="5"/>
+      </svg><span class="tag"><b>Data platforms</b>My day job</span></a></li>
+    <li><a class="tile" href="#trading"><span class="mon" aria-hidden="true"><div><canvas id="mini"></canvas></div><svg class="cap" viewBox="0 0 120 84"><path d="M30 42v24c14 14 46 14 60 0V42z" fill="#1525a8"/><path d="M60 8l58 26-58 26L2 34z" fill="#2438e8" stroke="#17122b" stroke-width="4" stroke-linejoin="round"/><path d="M60 34l44 10v26" fill="none" stroke="#ff5436" stroke-width="5"/><circle cx="104" cy="74" r="7" fill="#ff5436"/></svg></span><span class="tag"><b>Trading AI</b>My CS capstone</span></a></li>
+    <li class="right"><a class="tile" href="#pear">
+      <svg viewBox="40 0 420 530" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><use href="#pearart" y="10"/><g transform="rotate(-6 258 370)"><rect x="168" y="308" width="180" height="116" rx="10" fill="#fff"/><path d="M190 322v88M232 322v88M288 322v88M326 322v88" stroke="#17122b" stroke-width="10"/><path d="M208 322v88M250 322v88M266 322v88M306 322v88" stroke="#17122b" stroke-width="5"/></g><path class="beam" d="M80 345h364" stroke="#ff5436" stroke-width="10"/><path d="M366 424l-22 92 36-16 20 30 12-96zM420 424l26 90-36-14-20 30-4-96z" fill="#1525a8"/><circle cx="393" cy="396" r="56" fill="#2438e8" stroke="#17122b" stroke-width="6"/><circle cx="393" cy="396" r="37" fill="#fff"/><path d="M393 368l8 18 20 2-15 13 5 20-18-11-18 11 5-20-15-13 20-2z" fill="#ff5436"/></svg>
+      <span class="tag"><b>PEAR app</b>Hackathon track winner</span></a></li>
+    <li class="wide"><a class="tile" href="#hardware">
+      <svg viewBox="0 0 470 250" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+        <!-- 3D printer -->
+        <path d="M168 40h142v14H168zM168 40h14v206h-14zM296 40h14v206h-14z" fill="#3a3357"/><path d="M160 226h158v24H160z" fill="#17122b"/><path d="M186 208h106v10H186z" fill="#fff"/>
+        <path d="M206 208v-34h20v12h26v-12h20v34z" fill="#ff5436"/><path d="M256 174h16v34h-16z" fill="#c93317"/>
+        <path d="M182 104h114v9H182z" fill="#d5d3e3"/><g class="print"><path d="M222 92h34v34l-10 14h-14l-10-14z" fill="#2438e8"/><path d="M239 92C239 66 214 62 200 47" fill="none" stroke="#17122b" stroke-width="4"/><path d="M236 140h6v26h-6z" fill="#ff5436"/></g>
+        <!-- E-ink screen -->
+        <path d="M34 214l-12 36h22l9-36zM128 214l12 36h-22l-9-36z" fill="#17122b"/><rect x="0" y="92" width="162" height="126" rx="10" fill="#ff5436"/><path d="M0 200h162v8a10 10 0 0 1-10 10H10a10 10 0 0 1-10-10z" fill="#c93317"/><rect x="12" y="104" width="138" height="92" rx="3" fill="#eceae0"/>
+        <text id="clock" x="21" y="146" font-size="39" font-weight="700" fill="#17122b">Dallas</text><text id="day" x="22" y="166" font-size="16" font-weight="600" fill="#17122b"></text><text x="22" y="186" font-size="14" fill="#17122b">Dallas, TX</text>
+        <!-- Camera -->
+        <path d="M385 158h20v78h-20z" fill="#3a3357"/><path d="M346 250c0-13 18-20 49-20s49 7 49 20z" fill="#17122b"/><circle cx="395" cy="98" r="70" fill="#fff"/><path d="M438 43a70 70 0 0 1-85 111c56-2 93-51 85-111z" fill="#d5d3e3"/>
+        <circle id="lens" cx="395" cy="98" r="48" fill="#17122b"/><g id="eye"><circle cx="395" cy="98" r="28" fill="#2438e8"/><circle cx="395" cy="98" r="15" fill="#0a0716"/><circle cx="385" cy="88" r="6.5" fill="#fff"/></g><circle class="led" cx="395" cy="155" r="5" fill="#ff5436"/>
+        <!-- Circuit board, wired to the camera -->
+        <path d="M352 220c22-26 30 4 40-22" fill="none" stroke="#ff5436" stroke-width="5"/><path d="M276 206h78v44h-78z" fill="#1d7a4f"/><path d="M288 217h26v22h-26z" fill="#17122b"/><path d="M326 216h16v10h-16z" fill="#d5d3e3"/><circle class="led" cx="334" cy="236" r="4" fill="#ffc629"/><path d="M279 210h72M279 246h72" stroke="#ffc629" stroke-width="4" stroke-dasharray="4 4"/>
+      </svg><span class="tag"><b>Hardware</b>Screens, cameras, more</span></a></li>
+  </ul></div>
+</div>
+
+<!-- On phones, site.js moves this drawer to just under the row of the tapped tile -->
+<div class="band drawer" id="drawer">
+  <!-- DRAWER: one section per object -->
+  <section id="ai">
+    <div class="way">
+      <div>
+        <h2>One AI builds. A team of others tries to break it.</h2>
+        <p class="lead">AI writes code fast. The hard part is knowing when it's wrong, so each checker gets one goal.</p>
+      </div>
+      <!-- LOOP: Ask, Build, Grade, Remember, clockwise. The numbers in the classes are grid places -->
+      <div class="loop">
+        <div class="ask"><svg viewBox="0 0 80 72" aria-hidden="true"><path d="M40 14V6" stroke="#17122b" stroke-width="5"/><rect x="4" y="12" width="72" height="54" rx="13" fill="#101c80"/><path d="M62 12a14 14 0 0 1 14 14v26a14 14 0 0 1-14 14H52c12-16 14-38 10-54z" fill="#0a1152"/><circle cx="26" cy="36" r="9" fill="#fff"/><circle cx="54" cy="36" r="9" fill="#fff"/><circle cx="28" cy="37" r="4" fill="#17122b"/><circle cx="56" cy="37" r="4" fill="#17122b"/><path d="M35 36h10" stroke="#ffc629" stroke-width="4"/><circle cx="26" cy="36" r="11" fill="none" stroke="#ffc629" stroke-width="4"/><circle cx="54" cy="36" r="11" fill="none" stroke="#ffc629" stroke-width="4"/><path d="M30 54h20" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg><b>Ask</b>A bigger model questions me on the real goal</div>
+        <span class="a1"><svg viewBox="0 0 60 32" class="h" aria-hidden="true"><path d="M4 16h48M40 5l13 11-13 11" fill="none" stroke="#17122b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <div class="build"><svg viewBox="0 0 80 72" aria-hidden="true"><path d="M40 14V6" stroke="#17122b" stroke-width="5"/><rect x="4" y="12" width="72" height="54" rx="13" fill="#2438e8"/><path d="M62 12a14 14 0 0 1 14 14v26a14 14 0 0 1-14 14H52c12-16 14-38 10-54z" fill="#1525a8"/><circle cx="26" cy="36" r="9" fill="#fff"/><circle cx="54" cy="36" r="9" fill="#fff"/><circle cx="28" cy="37" r="4" fill="#17122b"/><circle cx="56" cy="37" r="4" fill="#17122b"/><path d="M30 54h20" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg><b>Build</b>AI writes the code</div>
+        <span class="a2"><svg viewBox="0 0 32 60" class="v" aria-hidden="true"><path d="M16 4v48M5 40l11 13 11-13" fill="none" stroke="#17122b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="fail"><svg viewBox="0 0 32 60" class="v" aria-hidden="true"><path d="M16 56V8M5 20L16 7l11 13" fill="none" stroke="#ff5436" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><em>Fail: redo</em></span></span>
+        <div class="grade"><p class="trio"><svg viewBox="0 0 80 72" aria-hidden="true"><use href="#checker"/></svg><svg viewBox="0 0 80 72" aria-hidden="true"><use href="#checker"/></svg><svg viewBox="0 0 80 72" aria-hidden="true"><use href="#checker"/></svg></p><b>Grade</b>Several agents, one goal each</div>
+        <span class="a3"><svg viewBox="0 0 60 32" class="h" aria-hidden="true"><path d="M56 16H8M20 5L7 16l13 11" fill="none" stroke="#17122b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <div class="keep"><svg viewBox="0 0 80 72" aria-hidden="true"><path d="M14 6h52a6 6 0 0 1 6 6v54H14z" fill="#d99a00"/><path d="M10 4h52a4 4 0 0 1 4 4v54H10z" fill="#ffc629" stroke="#17122b" stroke-width="4"/><path d="M22 4v58" stroke="#17122b" stroke-width="4"/><path d="M31 20h26M31 32h26M31 44h16" stroke="#17122b" stroke-width="4" stroke-linecap="round"/></svg><b>Remember</b>Lessons go to memory</div>
+        <span class="a4"><svg viewBox="0 0 32 60" class="v" aria-hidden="true"><path d="M16 56V8M5 20L16 7l11 13" fill="none" stroke="#17122b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><em>Next run</em></span>
+      </div>
+    </div>
+    <p class="small tools">I use Claude Code, Cursor, and Codex, and build AI agents and MCP servers. This site was built with Claude.</p>
+    <!-- CHECKERS: this site's own checkers are here; the other examples live in site.js -->
+    <div class="team">
+      <div class="teamtop"><div><h3>Who does the grading?</h3><p>It depends on the project. Each checker is a separate agent with a goal picked to suit. Some examples:</p></div>
+        <div class="pick" id="kinds" role="group" aria-label="Choose an example project"></div></div>
+      <ul id="crew" aria-live="polite">
+        <li><svg viewBox="0 0 80 72" aria-hidden="true"><use href="#checker"/></svg><span><b>Content</b>Every line earns its place</span></li>
+        <li><svg viewBox="0 0 80 72" aria-hidden="true"><use href="#checker"/></svg><span><b>Design</b>The look fits the message</span></li>
+        <li><svg viewBox="0 0 80 72" aria-hidden="true"><use href="#checker"/></svg><span><b>Interface</b>Works on every screen size</span></li>
+        <li><svg viewBox="0 0 80 72" aria-hidden="true"><use href="#checker"/></svg><span><b>Facts and privacy</b>Claims are true, nothing private</span></li>
+      </ul>
+      <p class="small" id="caught">What they caught: buttons out of line on wide screens, and claims that needed clearer wording.</p>
+    </div>
+  </section>
+
+  <section id="data">
+    <h2>The day job: data platforms</h2>
+    <p class="lead">I build, maintain, and scale an enterprise database and its pipelines in financial services, using SQL and Python.</p>
+    <!-- FLOW: the same drawing twice, wide for computers and tall for phones -->
+      <svg class="flow wide-flow" viewBox="0 0 1000 350" role="img" aria-label="A business need leads to a build, designed first if it's new, then to teaching with visuals. If it's already built, the need goes straight to teaching. New questions start it again.">
+        <path d="M150 92V60Q150 42 168 42H832Q850 42 850 60V76" fill="none" stroke="#1d7a4f" stroke-width="7" class="reuse"/><path d="M850 93l-14 -18h28z" fill="#1d7a4f"/>
+        <path d="M850 274V288Q850 306 832 306H168Q150 306 150 288V291" fill="none" stroke="#ff5436" stroke-width="9"/><path d="M150 273l-14 18h28z" fill="#ff5436"/>
+        <path d="M208 150H370" fill="none" stroke="#1d7a4f" stroke-width="9"/><path d="M386 150l-18 -14v28z" fill="#1d7a4f"/><path d="M614 150H776" fill="none" stroke="#17122b" stroke-width="9"/><path d="M792 150l-18 -14v28z" fill="#17122b"/>
+        <g transform="translate(105 105) scale(1.25)"><rect width="72" height="72" rx="14" fill="#1d7a4f"/><path d="M17 13h38v48H17z" fill="#fff"/><path d="M28 8h16v10H28z" fill="#ffc629"/><path d="M25 29h22M25 39h22M25 49h13" stroke="#17122b" stroke-width="4"/></g><g transform="translate(402 95) scale(.933)"><rect width="210" height="112" rx="17" fill="#17122b"/><path d="M50 30H64V56H78M50 82H64V56M132 56H150" fill="none" stroke="#fff" stroke-width="4"/><path d="M14 16h36v28.8h-36z" fill="#fff"/><path d="M14 16h36v9.36h-36z" fill="#ffc629"/><path d="M26.96 16v28.8M14 35.08h36" stroke="#17122b" stroke-width="3"/><path d="M14 67h36v28.8h-36z" fill="#fff"/><path d="M14 67h36v9.36h-36z" fill="#ffc629"/><path d="M26.96 67v28.8M14 86.08h36" stroke="#17122b" stroke-width="3"/><path d="M80 26.5V85.5A25 8.5 0 0 0 130 85.5V26.5z" fill="#ffc629"/><ellipse cx="105" cy="26.5" rx="25" ry="8.5" fill="#ffe08a"/><path d="M80 46.0A25 8.5 0 0 0 130 46.0" fill="none" stroke="#17122b" stroke-width="3"/><path d="M80 66.0A25 8.5 0 0 0 130 66.0" fill="none" stroke="#17122b" stroke-width="3"/><path d="M156 30h40v52h-40z" fill="#fff"/><path d="M162 58h7v17h-7zM173 48h7v27h-7zM184 37h7v38h-7z" fill="#2438e8"/></g><g transform="translate(805 105) scale(1.25)"><rect width="72" height="72" rx="14" fill="#ff5436"/><g transform="translate(0 2)"><path d="M12 12h48v36H34l-11 11V48H12z" fill="#fff"/><path d="M20 32h7v10h-7zM32 26h7v16h-7zM44 19h7v23h-7z" fill="#17122b"/></g></g>
+        <g text-anchor="middle" fill="#17122b" font-size="20"><g font-size="28" font-weight="700"><text x="150" y="229">Business need</text><text x="500" y="229">Build</text><text x="850" y="229">Teach</text></g>
+          <text x="150" y="256">A question or request</text><text x="500" y="256">Design first if it's new</text><text x="850" y="256">Visuals that drive decisions</text>
+          <g font-weight="600"><text x="500" y="20">Already built? Reuse it</text><text x="500" y="342">New questions</text></g></g>
+        <g class="run" opacity="0"><g transform="scale(1)"><circle r="15" fill="#ffc629" stroke="#17122b" stroke-width="3"/><text y="7" text-anchor="middle" font-size="20" font-weight="700" fill="#17122b">?</text></g><animateMotion dur="1.73s" begin="0.00s" repeatCount="indefinite" calcMode="linear" path="M222 150H360"/><animate attributeName="opacity" dur="1.73s" begin="0.00s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.130;0.870;1"/></g>
+        <g class="run" opacity="0"><g transform="scale(1)"><circle r="15" fill="#ffc629" stroke="#17122b" stroke-width="3"/><text y="7" text-anchor="middle" font-size="20" font-weight="700" fill="#17122b">?</text></g><animateMotion dur="1.73s" begin="-0.86s" repeatCount="indefinite" calcMode="linear" path="M222 150H360"/><animate attributeName="opacity" dur="1.73s" begin="-0.86s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.130;0.870;1"/></g>
+        <g class="run" opacity="0"><g transform="scale(1)"><path d="M-10 -10h20v20h-20z" fill="#ffc629" stroke="#17122b" stroke-width="3"/></g><animateMotion dur="1.60s" begin="0.00s" repeatCount="indefinite" calcMode="linear" path="M632 150H760"/><animate attributeName="opacity" dur="1.60s" begin="0.00s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.141;0.859;1"/></g>
+        <g class="run" opacity="0"><g transform="scale(1)"><path d="M-10 -10h20v20h-20z" fill="#ffc629" stroke="#17122b" stroke-width="3"/></g><animateMotion dur="1.60s" begin="-0.80s" repeatCount="indefinite" calcMode="linear" path="M632 150H760"/><animate attributeName="opacity" dur="1.60s" begin="-0.80s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.141;0.859;1"/></g>
+        <g class="run" opacity="0"><g transform="scale(0.95)"><circle r="15" fill="#ffc629" stroke="#17122b" stroke-width="3"/><text y="7" text-anchor="middle" font-size="20" font-weight="700" fill="#17122b">?</text></g><animateMotion dur="9.41s" begin="0.00s" repeatCount="indefinite" calcMode="linear" path="M150 80V60Q150 42 168 42H832Q850 42 850 60V72"/><animate attributeName="opacity" dur="9.41s" begin="0.00s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.024;0.976;1"/></g>
+        <g class="run" opacity="0"><g transform="scale(0.95)"><circle r="15" fill="#ffc629" stroke="#17122b" stroke-width="3"/><text y="7" text-anchor="middle" font-size="20" font-weight="700" fill="#17122b">?</text></g><animateMotion dur="9.41s" begin="-2.35s" repeatCount="indefinite" calcMode="linear" path="M150 80V60Q150 42 168 42H832Q850 42 850 60V72"/><animate attributeName="opacity" dur="9.41s" begin="-2.35s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.024;0.976;1"/></g>
+        <g class="run" opacity="0"><g transform="scale(0.95)"><circle r="15" fill="#ffc629" stroke="#17122b" stroke-width="3"/><text y="7" text-anchor="middle" font-size="20" font-weight="700" fill="#17122b">?</text></g><animateMotion dur="9.41s" begin="-4.71s" repeatCount="indefinite" calcMode="linear" path="M150 80V60Q150 42 168 42H832Q850 42 850 60V72"/><animate attributeName="opacity" dur="9.41s" begin="-4.71s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.024;0.976;1"/></g>
+        <g class="run" opacity="0"><g transform="scale(0.95)"><circle r="15" fill="#ffc629" stroke="#17122b" stroke-width="3"/><text y="7" text-anchor="middle" font-size="20" font-weight="700" fill="#17122b">?</text></g><animateMotion dur="9.41s" begin="-7.06s" repeatCount="indefinite" calcMode="linear" path="M150 80V60Q150 42 168 42H832Q850 42 850 60V72"/><animate attributeName="opacity" dur="9.41s" begin="-7.06s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.024;0.976;1"/></g>
+        <g class="run" opacity="0"><g transform="scale(0.95)"><circle r="15" fill="#ffc629" stroke="#17122b" stroke-width="3"/><path d="M-7 7V1M0 7V-4M7 7V-9" stroke="#17122b" stroke-width="4.5"/></g><animateMotion dur="9.21s" begin="0.00s" repeatCount="indefinite" calcMode="linear" path="M850 284V288Q850 306 832 306H168Q150 306 150 294"/><animate attributeName="opacity" dur="9.21s" begin="0.00s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.024;0.976;1"/></g>
+        <g class="run" opacity="0"><g transform="scale(0.95)"><circle r="15" fill="#ffc629" stroke="#17122b" stroke-width="3"/><path d="M-7 7V1M0 7V-4M7 7V-9" stroke="#17122b" stroke-width="4.5"/></g><animateMotion dur="9.21s" begin="-2.30s" repeatCount="indefinite" calcMode="linear" path="M850 284V288Q850 306 832 306H168Q150 306 150 294"/><animate attributeName="opacity" dur="9.21s" begin="-2.30s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.024;0.976;1"/></g>
+        <g class="run" opacity="0"><g transform="scale(0.95)"><circle r="15" fill="#ffc629" stroke="#17122b" stroke-width="3"/><path d="M-7 7V1M0 7V-4M7 7V-9" stroke="#17122b" stroke-width="4.5"/></g><animateMotion dur="9.21s" begin="-4.61s" repeatCount="indefinite" calcMode="linear" path="M850 284V288Q850 306 832 306H168Q150 306 150 294"/><animate attributeName="opacity" dur="9.21s" begin="-4.61s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.024;0.976;1"/></g>
+        <g class="run" opacity="0"><g transform="scale(0.95)"><circle r="15" fill="#ffc629" stroke="#17122b" stroke-width="3"/><path d="M-7 7V1M0 7V-4M7 7V-9" stroke="#17122b" stroke-width="4.5"/></g><animateMotion dur="9.21s" begin="-6.91s" repeatCount="indefinite" calcMode="linear" path="M850 284V288Q850 306 832 306H168Q150 306 150 294"/><animate attributeName="opacity" dur="9.21s" begin="-6.91s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.024;0.976;1"/></g>
+      </svg>
+      <svg class="flow tall-flow" viewBox="0 0 350 414" role="img" aria-label="A business need leads to a build, designed first if it's new, then to teaching with visuals. If it's already built, the need goes straight to teaching. New questions start it again.">
+        <!-- The two side paths are mirror images around x=175 -->
+        <path d="M214 35H318Q334 35 334 51V318Q334 334 318 334H230" fill="none" stroke="#1d7a4f" stroke-width="7" class="reuse"/><path d="M214 334l16 -12v24z" fill="#1d7a4f"/>
+        <path d="M136 334H32Q16 334 16 318V51Q16 35 32 35H120" fill="none" stroke="#ff5436" stroke-width="7"/><path d="M136 35l-16 -12v24z" fill="#ff5436"/>
+        <path d="M175 115V132" fill="none" stroke="#1d7a4f" stroke-width="7"/><path d="M175 146l-12 -16h24z" fill="#1d7a4f"/><path d="M175 268V285" fill="none" stroke="#17122b" stroke-width="7"/><path d="M175 299l-12 -16h24z" fill="#17122b"/>
+        <g transform="translate(144 4) scale(.861)"><rect width="72" height="72" rx="14" fill="#1d7a4f"/><path d="M17 13h38v48H17z" fill="#fff"/><path d="M28 8h16v10H28z" fill="#ffc629"/><path d="M25 29h22M25 39h22M25 49h13" stroke="#17122b" stroke-width="4"/></g><g transform="translate(135.4 150) scale(.9)"><rect width="88" height="77" rx="13" fill="#17122b"/><path d="M27 21H32V38H36M27 56H32V38M59 38H64" fill="none" stroke="#fff" stroke-width="3"/><path d="M6 14h21v16.8h-21z" fill="#fff"/><path d="M6 14h21v5.46h-21z" fill="#ffc629"/><path d="M13.56 14v16.8M6 25.13h21" stroke="#17122b" stroke-width="2"/><path d="M6 47h21v16.8h-21z" fill="#fff"/><path d="M6 47h21v5.46h-21z" fill="#ffc629"/><path d="M13.56 47v16.8M6 58.13h21" stroke="#17122b" stroke-width="2"/><path d="M35 19.25V57.75A12.5 4.25 0 0 0 60 57.75V19.25z" fill="#ffc629"/><ellipse cx="47.5" cy="19.25" rx="12.5" ry="4.25" fill="#ffe08a"/><path d="M35 32.0A12.5 4.25 0 0 0 60 32.0" fill="none" stroke="#17122b" stroke-width="2"/><path d="M35 45.0A12.5 4.25 0 0 0 60 45.0" fill="none" stroke="#17122b" stroke-width="2"/><path d="M65 23h18v30h-18z" fill="#fff"/><path d="M67.500 39h3.500v10h-3.500zM72.500 34h3.500v15h-3.500zM77.500 28h3.500v21h-3.500z" fill="#2438e8"/></g><g transform="translate(144 303) scale(.861)"><rect width="72" height="72" rx="14" fill="#ff5436"/><g transform="translate(0 2)"><path d="M12 12h48v36H34l-11 11V48H12z" fill="#fff"/><path d="M20 32h7v10h-7zM32 26h7v16h-7zM44 19h7v23h-7z" fill="#17122b"/></g></g>
+        <g fill="#17122b" font-size="16" text-anchor="middle"><g font-size="21" font-weight="700"><text x="175" y="87">Business need</text><text x="175" y="240">Build</text><text x="175" y="386">Teach</text></g>
+          <text x="175" y="106">A question or request</text><text x="175" y="259">Design first if it's new</text><text x="175" y="405">Visuals that drive decisions</text>
+          <g font-weight="600"><text x="78" y="180">New</text><text x="78" y="199">questions</text><text x="272" y="171">Already</text><text x="272" y="190">built?</text><text x="272" y="209">Reuse it</text></g></g>
+        <g class="run" opacity="0"><g transform="scale(0.42)"><circle r="15" fill="#ffc629" stroke="#17122b" stroke-width="3"/><text y="7" text-anchor="middle" font-size="20" font-weight="700" fill="#17122b">?</text></g><animateMotion dur="0.62s" begin="0.00s" repeatCount="indefinite" calcMode="linear" path="M175 118V138"/><animate attributeName="opacity" dur="0.62s" begin="0.00s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.250;0.750;1"/></g>
+        <g class="run" opacity="0"><g transform="scale(0.42)"><path d="M-10 -10h20v20h-20z" fill="#ffc629" stroke="#17122b" stroke-width="3"/></g><animateMotion dur="0.62s" begin="0.00s" repeatCount="indefinite" calcMode="linear" path="M175 271V291"/><animate attributeName="opacity" dur="0.62s" begin="0.00s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.250;0.750;1"/></g>
+        <g class="run" opacity="0"><g transform="scale(0.72)"><circle r="15" fill="#ffc629" stroke="#17122b" stroke-width="3"/><text y="7" text-anchor="middle" font-size="20" font-weight="700" fill="#17122b">?</text></g><animateMotion dur="15.69s" begin="0.00s" repeatCount="indefinite" calcMode="linear" path="M220 35H318Q334 35 334 51V318Q334 334 318 334H234"/><animate attributeName="opacity" dur="15.69s" begin="0.00s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.020;0.980;1"/></g>
+        <g class="run" opacity="0"><g transform="scale(0.72)"><circle r="15" fill="#ffc629" stroke="#17122b" stroke-width="3"/><text y="7" text-anchor="middle" font-size="20" font-weight="700" fill="#17122b">?</text></g><animateMotion dur="15.69s" begin="-3.14s" repeatCount="indefinite" calcMode="linear" path="M220 35H318Q334 35 334 51V318Q334 334 318 334H234"/><animate attributeName="opacity" dur="15.69s" begin="-3.14s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.020;0.980;1"/></g>
+        <g class="run" opacity="0"><g transform="scale(0.72)"><circle r="15" fill="#ffc629" stroke="#17122b" stroke-width="3"/><text y="7" text-anchor="middle" font-size="20" font-weight="700" fill="#17122b">?</text></g><animateMotion dur="15.69s" begin="-6.28s" repeatCount="indefinite" calcMode="linear" path="M220 35H318Q334 35 334 51V318Q334 334 318 334H234"/><animate attributeName="opacity" dur="15.69s" begin="-6.28s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.020;0.980;1"/></g>
+        <g class="run" opacity="0"><g transform="scale(0.72)"><circle r="15" fill="#ffc629" stroke="#17122b" stroke-width="3"/><text y="7" text-anchor="middle" font-size="20" font-weight="700" fill="#17122b">?</text></g><animateMotion dur="15.69s" begin="-9.41s" repeatCount="indefinite" calcMode="linear" path="M220 35H318Q334 35 334 51V318Q334 334 318 334H234"/><animate attributeName="opacity" dur="15.69s" begin="-9.41s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.020;0.980;1"/></g>
+        <g class="run" opacity="0"><g transform="scale(0.72)"><circle r="15" fill="#ffc629" stroke="#17122b" stroke-width="3"/><text y="7" text-anchor="middle" font-size="20" font-weight="700" fill="#17122b">?</text></g><animateMotion dur="15.69s" begin="-12.55s" repeatCount="indefinite" calcMode="linear" path="M220 35H318Q334 35 334 51V318Q334 334 318 334H234"/><animate attributeName="opacity" dur="15.69s" begin="-12.55s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.020;0.980;1"/></g>
+        <g class="run" opacity="0"><g transform="scale(0.72)"><circle r="15" fill="#ffc629" stroke="#17122b" stroke-width="3"/><path d="M-7 7V1M0 7V-4M7 7V-9" stroke="#17122b" stroke-width="4.5"/></g><animateMotion dur="15.69s" begin="0.00s" repeatCount="indefinite" calcMode="linear" path="M130 334H32Q16 334 16 318V51Q16 35 32 35H116"/><animate attributeName="opacity" dur="15.69s" begin="0.00s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.020;0.980;1"/></g>
+        <g class="run" opacity="0"><g transform="scale(0.72)"><circle r="15" fill="#ffc629" stroke="#17122b" stroke-width="3"/><path d="M-7 7V1M0 7V-4M7 7V-9" stroke="#17122b" stroke-width="4.5"/></g><animateMotion dur="15.69s" begin="-3.14s" repeatCount="indefinite" calcMode="linear" path="M130 334H32Q16 334 16 318V51Q16 35 32 35H116"/><animate attributeName="opacity" dur="15.69s" begin="-3.14s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.020;0.980;1"/></g>
+        <g class="run" opacity="0"><g transform="scale(0.72)"><circle r="15" fill="#ffc629" stroke="#17122b" stroke-width="3"/><path d="M-7 7V1M0 7V-4M7 7V-9" stroke="#17122b" stroke-width="4.5"/></g><animateMotion dur="15.69s" begin="-6.28s" repeatCount="indefinite" calcMode="linear" path="M130 334H32Q16 334 16 318V51Q16 35 32 35H116"/><animate attributeName="opacity" dur="15.69s" begin="-6.28s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.020;0.980;1"/></g>
+        <g class="run" opacity="0"><g transform="scale(0.72)"><circle r="15" fill="#ffc629" stroke="#17122b" stroke-width="3"/><path d="M-7 7V1M0 7V-4M7 7V-9" stroke="#17122b" stroke-width="4.5"/></g><animateMotion dur="15.69s" begin="-9.41s" repeatCount="indefinite" calcMode="linear" path="M130 334H32Q16 334 16 318V51Q16 35 32 35H116"/><animate attributeName="opacity" dur="15.69s" begin="-9.41s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.020;0.980;1"/></g>
+        <g class="run" opacity="0"><g transform="scale(0.72)"><circle r="15" fill="#ffc629" stroke="#17122b" stroke-width="3"/><path d="M-7 7V1M0 7V-4M7 7V-9" stroke="#17122b" stroke-width="4.5"/></g><animateMotion dur="15.69s" begin="-12.55s" repeatCount="indefinite" calcMode="linear" path="M130 334H32Q16 334 16 318V51Q16 35 32 35H116"/><animate attributeName="opacity" dur="15.69s" begin="-12.55s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.020;0.980;1"/></g>
+      </svg>
+  </section>
+
+  <section id="trading">
+    <div class="two">
+      <div><p class="chip">Computer science capstone, Oregon State</p>
+        <h2>Neural networks that evolved to trade</h2>
+        <p class="lead">I led a team of five. The investment company that sponsored it planned to update its trading algorithm with ours.</p></div>
+      <div><h3>The test: two unseen years</h3><dl class="bars"><div><dt>Best of our many models</dt><dd><i style="width:70%"></i>330%</dd></div><div class="b"><dt>Sponsor's existing algorithm</dt><dd><i style="width:27.6%"></i>130%</dd></div></dl>
+        <p class="small">Profit in a simulated backtest, not live returns.</p></div>
+    </div>
+    <h3 class="train">The training: 600 generations</h3>
+    <div class="axis"><b>More risk (drawdown)</b><span>Early<i></i>Late generations</span></div>
+    <canvas id="evo" role="img" aria-label="Scatter chart of trading models by training profit and drawdown. Later generations reach much higher profit."></canvas>
+    <div class="scrub"><button type="button" id="play">Replay</button><label for="gen">Generation <span id="now">600</span> of 600</label><input type="range" id="gen" min="1" max="600" value="600"></div>
+    <p class="small">Each dot represents a neural network. Every generation keeps the best, then mixes and tweaks them, so profit climbs.</p>
+    <details class="fine"><summary>How it works</summary><p>We turned daily prices into velocity, acceleration, and average true range. The NSGA-II genetic algorithm changed each network's weights, keeping those with the best trade-off of profit and drawdown. The survivors then ran on two unseen years, and daily buy, sell, or hold signals went to the Alpaca trading API.</p>
+    <p class="small">Prices are for TQQQ, a high-volatility ETF: trained on 2011–2021, tested on 2022–2023. The best model's drawdown, its largest fall from a peak, was 31%, against 30% for the sponsor's algorithm. Many other models lost money over the same two years. The chart is an approximate redraw of the one on the project poster and shows training results, which run far higher than the backtest. Built with Python, PyTorch, pymoo, NumPy, and Pandas.</p></details>
+  </section>
+
+  <section id="pear">
+    <div class="two">
+      <div><p class="chip">Winner, Main Track, HackUTA 2023</p>
+        <h2>PEAR: scan it, eat it before it expires</h2>
+        <p class="lead">Scan your groceries, see what's expiring, and get a recipe to use it up.</p>
+        <p>I built this in a team of four in one day, by hand. The only AI is inside the app, for features such as recipe suggestions.</p>
+        <a class="go" href="https://devpost.com/software/pear-8ug17o">See PEAR on Devpost</a></div>
+      <div class="demo"><svg id="scan" viewBox="0 0 520 540" role="img" aria-label="Grocery item with a barcode in a camera viewfinder">
+        
+          <ellipse cx="262" cy="512" rx="190" ry="18" fill="#d99a00"/>
+          <g data-item="0"><use href="#pearart"/></g>
           <g data-item="1" hidden>
             <path d="M92 250c-30-70 20-130 90-124 40-40 130-40 168 0 72-8 122 54 88 124v230a26 26 0 0 1-26 26H118a26 26 0 0 1-26-26z" fill="#b8692b"/>
             <path d="M114 252c-26-58 16-104 78-98 38-36 108-36 144 0 60-6 104 42 78 98v212a20 20 0 0 1-20 20H134a20 20 0 0 1-20-20z" fill="#f6d9a0"/>
@@ -68,65 +214,75 @@
           </g>
           <g data-item="2" hidden>
             <path d="M150 180 206 78h118l52 102v326H150z" fill="#eef4ff"/><path d="M324 78l52 102v326h-66V180z" fill="#b9c9f5"/>
-            <path d="M200 44h130v36H200z" fill="#3a49ff"/><path d="M150 180h160v84H150z" fill="#3a49ff"/><path d="M310 180h66v84h-66z" fill="#2531c4"/>
+            <path d="M200 44h130v36H200z" fill="#2438e8"/><path d="M150 180h160v84H150z" fill="#2438e8"/><path d="M310 180h66v84h-66z" fill="#2531c4"/>
             <text x="230" y="238" text-anchor="middle" font-size="46" font-weight="700" fill="#fff">Milk</text>
           </g>
           <g transform="rotate(-6 258 370)"><rect x="168" y="312" width="180" height="116" rx="10" fill="#fff"/><g id="bars" fill="#14231a"></g></g>
           <path d="M112 330v-44h44M364 286h44v44M408 414v44h-44M156 458h-44v-44" fill="none" stroke="#ff5a36" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-          <path id="beam" d="M100 372h320" stroke="#ff5a36" stroke-width="5"/>
+          <path id="sb" d="M100 372h320" stroke="#ff5a36" stroke-width="5"/>
         </svg>
+        <p class="small ask-scan">Demo: pick an item to scan</p>
         <div class="pick" role="group" aria-label="Choose an item to scan"><button type="button" aria-pressed="true">Pear</button><button type="button" aria-pressed="false">Bread</button><button type="button" aria-pressed="false">Milk</button></div>
-        <p id="found" aria-live="polite"><b>Pear: about 3 days left</b>Make pear and oat crumble</p>
-        <p class="tech">Try it: pick something to scan. This is a small demo with sample dates and recipes.</p>
-      </div>
+        <p id="found" aria-live="polite"><b>Pear: about 3 days left</b>Make pear and oat crumble</p></div>
     </div>
-  </article>
+  </section>
 
-  <article class="band trade" id="trading">
-    <h2>Stock market trading using AI</h2>
-    <p class="lead">Neural networks that evolve, generation by generation, to raise profit while limiting losses.</p>
+  <section id="hardware">
     <div class="two">
-      <div>
-        <h3>Best model against the benchmark</h3>
-        <dl>
-          <dt>Profit over two years</dt>
-          <dd><i style="width:100%"></i><b>330%</b> our best model</dd>
-          <dd class="b"><i style="width:39.4%"></i><b>130%</b> benchmark</dd>
-          <dt>Drawdown, the largest fall from a peak</dt>
-          <dd><i style="width:9.4%"></i><b>31%</b> our best model</dd>
-          <dd class="b"><i style="width:9.1%"></i><b>30%</b> benchmark</dd>
-        </dl>
-        <p class="note">Out-of-sample backtest on 2022–2023 prices for TQQQ, a high-volatility ETF. The models trained on 2011–2021 only. This is simulated trading on past data, not live returns. The opening chart is redrawn from the project poster and shows training results, which run far higher than the backtest.</p>
-      </div>
-      <div>
-        <p>This was my computer science capstone at Oregon State, sponsored by an investment company. I led the team of five, was the sponsor's main contact, and presented the finished project. The sponsor went on to implement it.</p>
-        <h3>How it works</h3>
-        <ol>
-          <li><b>Prepare.</b> Collect daily prices and calculate velocity, acceleration and average true range.</li>
-          <li><b>Evolve.</b> The NSGA-II genetic algorithm changes each network's weights, keeping those with the best trade-off of profit and drawdown.</li>
-          <li><b>Validate.</b> Run the survivors on two years they have never seen.</li>
-          <li><b>Signal.</b> Each day, turn the latest prices into buy, sell or hold and pass it to the Alpaca trading API.</li>
-        </ol>
-        <p class="tech">Python, PyTorch, pymoo, NumPy, Pandas, Matplotlib, Alpaca API</p>
+      <div><h2>Hardware I build at home</h2>
+        <p class="lead">MCP servers connect my e-ink screens to AI, which generates their interfaces. I build personalized, proactive cameras, too.</p>
+        <p>I use AI at every step, from the 3D design to choosing the chips. Built with open-source tech.</p>
+        <p class="small">Simplified illustrations of two builds. I make other things too.</p></div>
+      <!-- BUILDS: two separate devices, each pulled apart. They share the labels in the middle -->
+      <div class="builds">
+        <i class="s"><svg viewBox="0 0 180 92" aria-hidden="true"><path d="M16.0 39.3L102.0 80.3v9L16.0 48.3z" fill="#c93317"/><path d="M102.0 80.3L164.0 50.7v9L102.0 89.3z" fill="#e0431f"/><g transform="matrix(.86 .41 -.86 .41 90 4)"><path d="M0 14H100V86H0z" fill="#ff5436"/><path d="M8 22h84v56H8z" fill="#eceae0"/><path d="M16 32h34M16 42h22" stroke="#17122b" stroke-width="5"/><path d="M16 70V56h11v14zM33 70V48h11v22zM50 70V52h11v18zM67 70V38h11v32z" fill="#17122b"/></g></svg></i><p><b>Devices</b>E-ink screens or cameras</p><i class="c"><svg viewBox="0 0 180 87" aria-hidden="true"><path d="M22 45v7a68 32.4 0 0 0 136 0v-7z" fill="#a19cb8"/><ellipse cx="90" cy="45" rx="68" ry="32.4" fill="#d5d3e3"/><g fill="#17122b"><ellipse cx="32" cy="45" rx="4" ry="2"/><ellipse cx="148" cy="45" rx="4" ry="2"/><ellipse cx="90" cy="72" rx="4" ry="2"/></g><path d="M50 28v16a40 19 0 0 0 80 0V28z" fill="#17122b"/><ellipse cx="90" cy="28" rx="40" ry="19" fill="#3a3357"/><ellipse cx="90" cy="28" rx="27" ry="13" fill="#2438e8"/><ellipse cx="90" cy="28" rx="13" ry="6" fill="#0a0716"/><ellipse cx="80" cy="23" rx="6" ry="3" fill="#fff"/></svg></i>
+        <i class="s"><svg viewBox="0 0 180 82" aria-hidden="true"><path d="M32.4 33.1L114.9 72.5v7L32.4 40.1z" fill="#0f5c3a"/><path d="M114.9 72.5L147.6 56.9v7L114.9 79.5z" fill="#156343"/><g transform="matrix(.86 .41 -.86 .41 90 4)"><path d="M2 31H98V69H2z" fill="#1d7a4f"/><path d="M6 36h88M6 64h88" stroke="#ffc629" stroke-width="4" stroke-dasharray="4 4"/><path d="M36 41h22v18H36z" fill="#17122b"/><path d="M8 43h14v14H8z" fill="#d5d3e3"/><path d="M58 50h16M22 50h14" fill="none" stroke="#8fe0b0" stroke-width="3"/><path d="M76 44h12v12H76z" fill="#ffc629"/></g></svg></i><p><b>Circuits</b>ESP32, Arduino, and other boards</p><i class="c"><svg viewBox="0 0 180 79" aria-hidden="true"><path d="M40 45v7a50 23.8 0 0 0 100 0v-7z" fill="#352b6b"/><ellipse cx="90" cy="45" rx="50" ry="23.8" fill="#4b3f8f"/><ellipse cx="90" cy="45" rx="43" ry="20" fill="none" stroke="#ffc629" stroke-width="4" stroke-dasharray="3 7"/><g transform="matrix(.86 .41 -.86 .41 90 4)"><path d="M38 38h24v24H38z" fill="#17122b"/><path d="M62 44h12M50 38V24M38 56H26" fill="none" stroke="#b9b0f5" stroke-width="3"/><circle cx="76" cy="44" r="4" fill="#ffc629"/></g></svg></i>
+        <i class="s"><svg viewBox="0 0 180 96" aria-hidden="true"><path d="M16.0 39.3L102.0 80.3v13L16.0 52.3z" fill="#c93317"/><path d="M102.0 80.3L164.0 50.7v13L102.0 93.3z" fill="#e0431f"/><g transform="matrix(.86 .41 -.86 .41 90 4)"><path d="M0 14H100V86H0z" fill="#ff5436"/><path d="M9 23h82v54H9z" fill="#8f2210"/><path d="M9 23h82v8H9z" fill="#6f1809"/></g><path d="M16.0 45.3L102.0 86.3L164.0 56.7" fill="none" stroke="#8f2210" stroke-width="1.6"/></svg></i><p><b>Housings</b>3D-printed for each build</p><i class="c"><svg viewBox="0 0 180 108" aria-hidden="true"><path d="M22 45v28a68 32.4 0 0 0 136 0v-28z" fill="#1a2ab8"/><ellipse cx="90" cy="45" rx="68" ry="32.4" fill="#2438e8"/><ellipse cx="90" cy="46" rx="58" ry="26.5" fill="#101c80"/><path d="M32 46a58 26.5 0 0 1 116 0a58 20 0 0 0-116 0z" fill="#0b1460"/><path d="M22 55a68 32.4 0 0 0 136 0M22 64a68 32.4 0 0 0 136 0" fill="none" stroke="#101c80" stroke-width="1.6"/><ellipse cx="90" cy="91" rx="11" ry="7" fill="#17122b"/></svg></i>
       </div>
     </div>
-  </article>
-</main>
+  </section>
+  <nav class="next" aria-label="Sections"><button type="button" id="prev"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H4M9 4l-6 6 6 6"/></svg><span></span></button><button type="button" id="next"><span></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 4l6 6-6 6"/></svg></button></nav>
+</div>
 
-<section class="band about" id="about">
-  <div class="two">
-    <div class="bio"><img src="headshot.webp" width="240" height="240" alt="Jack Youssef"><h2>About</h2>
-      <p class="lead">I'm Senior Manager, Data &amp; Insights at Charles Schwab, where I work on databases, data pipelines and practical uses of AI.</p></div>
-    <ul>
-      <li><b>B.S., Computer Science</b>Oregon State University, 2024. GPA 4.0</li>
-      <li><b>B.B.A., Finance</b>University of Texas at Arlington, 2021</li>
-    </ul>
-  </div>
+<section class="band" id="career">
+  <h2>Work and school</h2>
+  <!-- Bars share one time axis: left and width are percentages of 2018 to 2027. data-k ties each bar to its line in the list,
+       which runs from the most recent end date back -->
+  <div class="path" id="path"><div class="chart">
+      <b>Career</b><div class="t"><s style="left:0%"></s><s style="left:11.11%"></s><s style="left:22.22%"></s><s style="left:33.33%"></s><s style="left:44.44%"></s><s style="left:55.56%"></s><s style="left:66.67%"></s><s style="left:77.78%"></s><s style="left:88.89%"></s>
+        <button type="button" data-k="0-0" aria-label="1: Senior Specialist, Third-Party Risk Management, 2021 to 2022" style="left:37%;width:13%;background:#a3adff;color:#17122b">1</button>
+        <button type="button" data-k="0-1" aria-label="2: Manager, Analytics &amp; Reporting, 2022 to 2024" style="left:50%;width:20.33%;background:#7d8aff;color:#17122b">2</button>
+        <button type="button" data-k="0-2" aria-label="3: Manager, Data &amp; Insights, 2024 to 2026" style="left:70.33%;width:21.33%;background:#2438e8;color:#fff">3</button>
+        <button type="button" data-k="0-3" aria-label="4: Senior Manager, Data &amp; Insights, 2026 to now" style="left:91.67%;width:8.33%;background:#101c80;color:#fff">4</button></div>
+      <b>Education</b><div class="t"><s style="left:0%"></s><s style="left:11.11%"></s><s style="left:22.22%"></s><s style="left:33.33%"></s><s style="left:44.44%"></s><s style="left:55.56%"></s><s style="left:66.67%"></s><s style="left:77.78%"></s><s style="left:88.89%"></s>
+        <button type="button" data-k="1-0" aria-label="B.B.A., Finance, UT Arlington, 2018 to 2021" style="left:0%;width:38%;background:#b794dc;color:#17122b"></button>
+        <button type="button" data-k="1-1" aria-label="B.S., Computer Science, Oregon State, 2022 to 2024, 4.0 GPA" style="left:44.44%;width:30.56%;background:#7b2d5e;color:#17122b"></button></div>
+      <b>Internships</b><div class="t"><s style="left:0%"></s><s style="left:11.11%"></s><s style="left:22.22%"></s><s style="left:33.33%"></s><s style="left:44.44%"></s><s style="left:55.56%"></s><s style="left:66.67%"></s><s style="left:77.78%"></s><s style="left:88.89%"></s>
+        <button type="button" data-k="2-0" aria-label="Implementation Associate, Fidelity Investments, 2020" style="left:22.22%;width:5%;background:#86cfa6;color:#17122b"></button>
+        <button type="button" data-k="2-1" aria-label="Third-Party Risk Management Intern, Charles Schwab, 2020" style="left:27.22%;width:2.44%;background:#2a8a5e;color:#17122b"></button></div>
+      <b>Tutoring</b><div class="t"><s style="left:0%"></s><s style="left:11.11%"></s><s style="left:22.22%"></s><s style="left:33.33%"></s><s style="left:44.44%"></s><s style="left:55.56%"></s><s style="left:66.67%"></s><s style="left:77.78%"></s><s style="left:88.89%"></s>
+        <button type="button" data-k="3-0" aria-label="High School Tutor, Arlington ISD, 2019 to 2021" style="left:17.56%;width:16.67%;background:#0a3528;color:#17122b"></button></div>
+      <span></span><div class="ax" aria-hidden="true"><em style="left:0%"><span>20</span>18</em><em style="left:11.11%"><span>20</span>19</em><em style="left:22.22%"><span>20</span>20</em><em style="left:33.33%"><span>20</span>21</em><em style="left:44.44%"><span>20</span>22</em><em style="left:55.56%"><span>20</span>23</em><em style="left:66.67%"><span>20</span>24</em><em style="left:77.78%"><span>20</span>25</em><em style="left:88.89%"><span>20</span>26</em></div></div>
+    <div class="key">
+      <div><h3>Career: Charles Schwab</h3><ul>
+        <li data-k="0-3"><i style="background:#101c80;color:#fff">4</i><span><b>Senior Manager, Data &amp; Insights</b>2026 to now</span></li>
+        <li data-k="0-2"><i style="background:#2438e8;color:#fff">3</i><span><b>Manager, Data &amp; Insights</b>2024 to 2026</span></li>
+        <li data-k="0-1"><i style="background:#7d8aff;color:#17122b">2</i><span><b>Manager, Analytics &amp; Reporting</b>2022 to 2024</span></li>
+        <li data-k="0-0"><i style="background:#a3adff;color:#17122b">1</i><span><b>Senior Specialist, Third-Party Risk Management</b>2021 to 2022</span></li></ul></div>
+      <div><h3>Education</h3><ul>
+        <li data-k="1-1"><i style="background:#7b2d5e;color:#17122b"></i><span><b>B.S., Computer Science</b>Oregon State, 2022 to 2024, 4.0 GPA</span></li>
+        <li data-k="1-0"><i style="background:#b794dc;color:#17122b"></i><span><b>B.B.A., Finance</b>UT Arlington, 2018 to 2021</span></li></ul></div>
+      <div><h3>During college</h3><ul>
+        <li data-k="3-0"><i style="background:#0a3528;color:#17122b"></i><span><b>High School Tutor</b>Arlington ISD, 2019 to 2021</span></li>
+        <li data-k="2-1"><i style="background:#2a8a5e;color:#17122b"></i><span><b>Third-Party Risk Management Intern</b>Charles Schwab, 2020</span></li>
+        <li data-k="2-0"><i style="background:#86cfa6;color:#17122b"></i><span><b>Implementation Associate</b>Fidelity Investments, 2020</span></li></ul></div></div></div>
 </section>
 
+</main>
+
 <footer class="band" id="contact">
-  <h2>Get in touch</h2>
-  <p><a href="mailto:jackyoussef@icloud.com">jackyoussef@icloud.com</a><a href="https://www.linkedin.com/in/jack-youssef/">LinkedIn</a><a href="https://github.com/j-youssef">GitHub</a><a href="https://devpost.com/software/pear-8ug17o">Devpost</a></p>
+  <div><h2>Want to build something?</h2>
+  <p><a href="mailto:jackyoussef@icloud.com">jackyoussef@icloud.com</a><a href="https://www.linkedin.com/in/jack-youssef/">LinkedIn</a></p></div>
 </footer>
 <script src="evolution.js"></script>
 <script src="site.js"></script>
