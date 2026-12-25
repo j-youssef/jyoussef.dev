@@ -57,7 +57,7 @@
   const LATE = [36, 56, 232], EARLY = [255, 198, 41];
   const wobble = i => Math.sin(i * 127.1) * .5; // softens the grid left by digitising
   const chart = (cv, labels) => {
-    const me = { gen: 600, dots: [], live: false }, foot = labels ? 28 : 6;
+    const me = { gen: 600, dots: [], live: false, base: document.createElement('canvas'), done: 0 }, foot = labels ? 28 : 6;
     me.draw = () => {
       const w = cv.clientWidth, h = cv.clientHeight, r = devicePixelRatio || 1, B = h - foot;
       if (!w || !h) return;
@@ -69,11 +69,14 @@
         c.textAlign = 'right'; c.fillText('More profit in training', w, h - 8);
       }
       const size = labels ? Math.max(2.2, Math.min(5, w / 260)) : Math.max(1.4, w / 200);
-      for (const o of me.dots) {
-        const age = me.gen - o.n * 600; if (age < 0) break;
-        const fresh = me.live && age < 22; c.fillStyle = fresh ? RED : o.col;
-        c.beginPath(); c.arc(o.x, o.y, fresh ? size * (1.9 - age / 24) : size, 0, 7); c.fill();
-      }
+      const dot = (to, o, s, col) => { to.fillStyle = col; to.beginPath(); to.arc(o.x, o.y, s, 0, 7); to.fill(); };
+      // Settled dots are painted once onto a hidden copy, so each frame only draws the newest (red) ones
+      const age = o => me.gen - o.n * 600, old = me.live ? 22 : 0, base = me.base, b = base.getContext('2d');
+      if (base.width !== cv.width || base.height !== cv.height || (me.done && age(me.dots[me.done - 1]) < old)) { base.width = cv.width; base.height = cv.height; me.done = 0; }
+      b.setTransform(r, 0, 0, r, 0, 0);
+      for (; me.done < me.dots.length && age(me.dots[me.done]) >= old; me.done++) dot(b, me.dots[me.done], size, me.dots[me.done].col);
+      if (base.width && base.height) c.drawImage(base, 0, 0, w, h);
+      for (let i = me.done; i < me.dots.length && age(me.dots[i]) >= 0; i++) dot(c, me.dots[i], size * (1.9 - age(me.dots[i]) / 24), RED);
     };
     const layout = () => {
       const w = cv.clientWidth, B = cv.clientHeight - foot;
@@ -82,6 +85,7 @@
         y: B - Math.max(0, d + wobble(i + .5) * .008) * (B - 8) / .86, n,
         col: `rgb(${EARLY.map((e, k) => Math.round(e + (LATE[k] - e) * n))})`
       }));
+      me.base.width = me.done = 0;
       me.draw();
     };
     me.watch = new ResizeObserver(layout); me.watch.observe(cv);
@@ -89,10 +93,23 @@
   };
   const END = 622; // runs a little past 600 so the newest (red) dots settle into their color
   const mini = chart($('mini'), false), big = chart($('evo'), true);
-  if (!still) {
-    let t0 = 0;
-    const step = t => { t0 ||= t; mini.gen = 1 + (t - t0) / 9; mini.live = mini.gen < END; mini.draw(); if (mini.live) requestAnimationFrame(step); };
-    requestAnimationFrame(step);
+  // The monitor on the bench loops the same timelapse: play, rest on the finished picture, fade, start again.
+  // It runs at about 30 frames a second, and stops while it is off screen
+  if (!still && MODELS.length) {
+    const cv = $('mini'), REST = 420, FADE = 50;
+    let at = 1, last = 0, frame = 0;
+    const step = t => {
+      frame = requestAnimationFrame(step);
+      if (last && t - last < 32) return;
+      if (last) at += Math.min(t - last, 100) / 11;
+      last = t;
+      if (at > END + REST + FADE) at = 1;
+      cv.style.opacity = at > END + REST ? 0 : 1;
+      if (at < END || mini.live) { mini.gen = Math.min(at, END); mini.live = at < END; mini.draw(); }
+    };
+    mini.gen = 1; mini.live = true;
+    mini.seen = new IntersectionObserver(([e]) => { cancelAnimationFrame(frame); last = 0; if (e.isIntersecting) frame = requestAnimationFrame(step); });
+    mini.seen.observe(cv);
   }
   const gen = $('gen'), play = $('play');
   let timer = 0;

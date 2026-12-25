@@ -38,7 +38,7 @@ button,.go{background:var(--ink);color:#fff;font-weight:600;cursor:pointer}butto
 [aria-current=true] .tag{color:var(--ink)}.tile[aria-current=true]{background:var(--paper);box-shadow:-4px 0 var(--paper),4px 0 var(--paper)}.tiles>li+li::before{content:"";position:absolute;inset:var(--h) auto 0 -4px;width:4px;background:var(--paper);z-index:1}.tile:hover .tag b{text-decoration:underline}
 .tile:focus-visible{outline-color:var(--ink);outline-offset:-2px}
 .mon{position:relative}.mon div{position:absolute;inset:15% 4% 19%;border:9px solid var(--ink);border-radius:12px;background:var(--paper)}
-.mon canvas{width:100%;height:100%;display:block}
+.mon canvas{width:100%;height:100%;display:block;transition:opacity .5s}
 .mon::before{content:"";position:absolute;left:43%;width:14%;bottom:0;height:20%;background:#3a3357}.mon::after{content:"";position:absolute;left:31%;width:38%;bottom:0;height:9px;border-radius:6px 6px 0 0;background:var(--ink)}
 .mon .cap{position:absolute;left:-1%;top:-3%;width:auto;height:36%;transform:rotate(-9deg)}
 .print{animation:print 5s infinite ease-in-out}@keyframes print{50%{transform:translateX(26px)}}
@@ -60,11 +60,15 @@ button,.go{background:var(--ink);color:#fff;font-weight:600;cursor:pointer}butto
 .reuse{stroke-dasharray:13 9;animation:reuse 1.6s infinite linear}@keyframes reuse{to{stroke-dashoffset:-44}}
 @media(max-width:700px){.wide-flow{display:none}.tall-flow{display:block;max-width:390px;margin-top:6px}}
 /* Hardware builds: the layers start stacked, then pull apart */
-.builds{display:grid;grid-template-columns:minmax(0,1fr) minmax(104px,.85fr) minmax(0,1fr);gap:6px 12px;align-items:center;justify-items:center;max-width:520px;margin-inline:auto;text-align:center}
+.builds{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(104px,.85fr) minmax(0,1fr);gap:6px 12px;align-items:center;justify-items:center;max-width:520px;margin-inline:auto;text-align:center}
 .builds p{margin:0;font-size:15px;line-height:1.3;text-wrap:balance}.builds b{display:block;font-size:20px;line-height:1.15}
-.builds .s{--side:8.9%}.builds .c{--side:12.3%}.builds i{position:relative;display:block;width:100%;max-width:150px}.builds svg{position:relative;display:block;width:100%;overflow:visible;animation:apart .7s cubic-bezier(.2,.9,.3,1.1) backwards}
-.builds i:not(:nth-last-child(-n+3))::before{content:"";position:absolute;inset:50% var(--side) auto;height:calc(100% + 6px);border:dashed var(--ink);border-width:0 2px;opacity:.45}
-.builds i:nth-child(-n+3) svg{--up:75%}.builds i:nth-last-child(-n+3) svg{--up:-75%}@keyframes apart{from{transform:translateY(var(--up,0))}}
+.builds i{position:relative;display:block;width:100%;max-width:150px}.builds svg{position:relative;display:block;width:100%;overflow:visible;animation:apart .7s cubic-bezier(.2,.9,.3,1.1) backwards}
+/* Guide lines run from the corners of the top part to the corners of the housing, so those two sit at the ends of their rows */
+.guide{position:absolute;inset:0;grid-row:1/4;width:100%;max-width:150px;margin-inline:auto;animation:guide .5s .5s backwards}.guide.s{grid-column:1/2}.guide.c{grid-column:3/4}@keyframes guide{from{opacity:0}}
+.guide::before,.guide::after{content:"";position:absolute;inset-block:0;width:2px;opacity:.45;background:repeating-linear-gradient(var(--ink) 0 6px,transparent 6px 12px)}
+.guide.s::before{left:9.4%;margin-block:26% 31%}.guide.s::after{right:9.4%;margin-block:32% 25%}.guide.c::before{left:12.6%;margin-block:28% 34%}.guide.c::after{right:12.6%;margin-block:28% 34%}
+.builds i:nth-of-type(-n+2){align-self:start}.builds i:nth-last-child(-n+3){align-self:end}
+.builds i:nth-of-type(-n+2) svg{--up:75%}.builds i:nth-last-child(-n+3) svg{--up:-75%}@keyframes apart{from{transform:translateY(var(--up,0))}}
 .bars{margin:0}.bars div{margin-bottom:14px}.bars dt{font-weight:600}.bars dd{margin:0;display:flex;align-items:center;gap:12px;font-size:34px;font-weight:700;line-height:1.1}.bars i{height:30px;background:#1d7a4f}.bars .b i{background:#8d889c}
 .bars{margin-top:12px!important}.train{margin-top:22px!important}.axis{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 24px;font-size:15px}.axis b{font-weight:600}.axis i{display:inline-block;width:64px;height:10px;margin:0 8px;border-radius:5px;background:linear-gradient(90deg,#ffc629,#2438e8)}
 #evo{display:block;width:100%;height:clamp(210px,34svh,330px);margin-top:4px}
