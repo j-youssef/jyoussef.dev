@@ -12,4 +12,6 @@ Plain HTML, CSS, and JavaScript. No build step: GitHub Pages serves these files 
 
 **Add a project:** add a tile and a matching section in `index.html`, then add its name to `ORDER` and `NAMES` in `site.js`.
 
+**After changing a file:** raise the `?v=` number after its name in `index.html`, so returning visitors get the new copy.
+
 **Domain:** `CNAME` connects jyoussef.dev. Keep that file.
